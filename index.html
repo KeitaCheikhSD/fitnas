@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Fitnas | Naser – Personal Trainer Paris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --noir: #0a0a0a;
+    --noir2: #111111;
+    --noir3: #1a1a1a;
+    --blanc: #ffffff;
+    --gris-clair: #f5f5f5;
+    --gris-moyen: #888888;
+    --accent: #c8a96e;
+    --accent-light: #e8d5a3;
+    --accent-dark: #a8893e;
+    --texte: #1a1a1a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--blanc);
+    color: var(--texte);
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--noir); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+img { display: block; max-width: 100%; }
+
+/* ===== ANIMATIONS ===== */
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== BOUTONS GLOBAUX ===== */
+.btn-primary {
+    display: inline-block;
+    padding: 16px 36px;
+    background: var(--accent);
+    color: var(--noir);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 2px solid var(--accent);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-primary:hover { background: transparent; color: var(--accent); }
+
+.btn-secondary {
+    display: inline-block;
+    padding: 16px 36px;
+    background: transparent;
+    color: var(--blanc);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== NAVBAR ===== */
+#navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s ease;
+}
+#navbar.scrolled {
+    background: rgba(10,10,10,0.96);
+    backdrop-filter: blur(12px);
+    padding: 16px 60px;
+    box-shadow: 0 2px 40px rgba(0,0,0,0.4);
+}
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--blanc);
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+    position: relative;
+}
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+    padding: 10px 24px !important;
+    border: 1px solid var(--accent) !important;
+    color: var(--accent) !important;
+}
+.nav-cta:hover {
+    background: var(--accent) !important;
+    color: var(--noir) !important;
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+.burger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--blanc);
+    transition: all 0.3s;
+}
+
+.mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--noir);
+    z-index: 2000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--accent); }
+.close-menu {
+    position: absolute;
+    top: 30px; right: 40px;
+    background: none;
+    border: none;
+    color: var(--blanc);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+.close-menu:hover { color: var(--accent); }
+
+/* ===== HERO ===== */
+#hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+.hero-bg-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    transform: scale(1.05);
+    animation: heroZoom 8s ease forwards;
+}
+@keyframes heroZoom { to { transform: scale(1); } }
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+        rgba(10,10,10,0.85) 0%,
+        rgba(10,10,10,0.5) 50%,
+        rgba(10,10,10,0.3) 100%);
+}
+.hero-overlay-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--blanc));
+}
+.hero-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+.hero-text { flex: 1; max-width: 600px; }
+.eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    border: 1px solid rgba(200,169,110,0.3);
+}
+.hero-text h1 {
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--blanc);
+    line-height: 1;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+.hero-text h1 span {
+    display: block;
+    color: var(--accent);
+    font-size: 0.55em;
+    letter-spacing: 6px;
+    font-weight: 300;
+    margin-top: 8px;
+}
+.hero-text p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 480px;
+}
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-visual { flex-shrink: 0; }
+.hero-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(200,169,110,0.2);
+    padding: 40px;
+    min-width: 320px;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.stat-item { text-align: center; }
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+}
+.stat-label {
+    display: block;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+.cert-title {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.cert-list { display: flex; flex-direction: column; gap: 8px; }
+.cert-item {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    background: rgba(200,169,110,0.08);
+    border-left: 2px solid var(--accent);
+}
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 0.68rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    z-index: 10;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===== SECTION EYEBROW GLOBAL ===== */
+.section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+    font-size: 0.68rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+.section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+    flex-shrink: 0;
+}
+
+/* ===== COMPÉTITION JJB ===== */
+#competition { padding: 120px 60px; background: var(--noir); }
+.competition-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+.competition-image-wrapper { position: relative; }
+.competition-image-wrapper img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(20%);
+    transition: filter 0.4s;
+}
+.competition-image-wrapper:hover img { filter: grayscale(0%); }
+.competition-badge {
+    position: absolute;
+    top: 24px; right: 24px;
+    background: var(--accent);
+    color: var(--noir);
+    padding: 10px 18px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+.competition-event {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(10,10,10,0.95));
+    padding: 40px 24px 24px;
+}
+.competition-event-logo {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+.competition-event-logo span { color: var(--accent); font-weight: 700; }
+.competition-title {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 900;
+    color: var(--blanc);
+    line-height: 1.1;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+.competition-title span { color: var(--accent); }
+.competition-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.92rem;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+.competition-facts { margin: 40px 0; display: flex; flex-direction: column; gap: 20px; }
+.fact-item { display: flex; align-items: flex-start; gap: 20px; }
+.fact-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.fact-text { display: flex; flex-direction: column; gap: 4px; }
+.fact-text strong { color: var(--blanc); font-size: 0.9rem; }
+.fact-text span { color: rgba(255,255,255,0.5); font-size: 0.8rem; }
+
+/* ===== SERVICES ===== */
+#services { padding: 120px 60px; background: var(--gris-clair); }
+.section-header { text-align: center; margin-bottom: 80px; }
+.section-header .section-eyebrow { justify-content: center; }
+.section-header .section-eyebrow::before { display: none; }
+.section-title {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    color: var(--noir);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+.section-title span { color: var(--accent); }
+.services-grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+.service-card {
+    background: var(--blanc);
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+.service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+.service-number {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+.service-icon { font-size: 2.5rem; display: block; margin-bottom: 20px; }
+.service-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--noir);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+.service-desc { color: var(--gris-moyen); font-size: 0.85rem; line-height: 1.7; }
+
+/* ===== VIDÉOS PILATES ===== */
+#pilates-videos { padding: 120px 60px; background: var(--noir2); }
+.videos-container { max-width: 1300px; margin: 0 auto; }
+.videos-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 80px;
+}
+.videos-title {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    color: var(--blanc);
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 24px;
+}
+.videos-title span { color: var(--accent); }
+.videos-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+.videos-desc strong { color: var(--accent); }
+.videos-stats { display: flex; flex-direction: column; gap: 16px; justify-content: flex-end; }
+.video-stat {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,110,0.15);
+    transition: all 0.3s;
+}
+.video-stat:hover { background: rgba(200,169,110,0.08); }
+.video-stat-num { font-size: 1.8rem; }
+.video-stat-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.videos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.video-wrapper {
+    position: relative;
+    background: var(--noir3);
+    overflow: hidden;
+}
+.video-wrapper video {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+.video-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(10,10,10,0.9));
+    padding: 40px 24px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.video-label-text { display: flex; flex-direction: column; gap: 4px; }
+.video-label-text strong { color: var(--blanc); font-size: 0.9rem; }
+.video-label-text span { color: rgba(255,255,255,0.5); font-size: 0.75rem; }
+.video-play-btn {
+    width: 52px; height: 52px;
+    background: var(--accent);
+    color: var(--noir);
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    font-weight: 700;
+}
+.video-play-btn:hover { background: var(--blanc); transform: scale(1.1); }
+
+/* ===== ABOUT ===== */
+#about { padding: 120px 60px; background: var(--blanc); }
+.about-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+.about-image-stack {
+    position: relative;
+    padding-bottom: 40px;
+    padding-right: 40px;
+}
+.about-img-main {
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    object-position: top;
+}
+.about-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 220px; height: 280px;
+    object-fit: cover;
+    border: 6px solid var(--blanc);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.about-badge-stack {
+    position: absolute;
+    top: 30px; left: -20px;
+    background: var(--accent);
+    color: var(--noir);
+    padding: 16px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.about-badge-stack strong {
+    display: block;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+}
+.about-badge-stack span {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+.about-title {
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--noir);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+.about-title span { color: var(--accent); }
+.about-desc { color: var(--gris-moyen); font-size: 0.9rem; line-height: 1.8; margin-bottom: 16px; }
+.about-skills { margin: 40px 0; display: flex; flex-direction: column; gap: 20px; }
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--noir3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.skill-bar { height: 3px; background: var(--gris-clair); overflow: hidden; }
+.skill-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    transition: width 1.2s ease;
+}
+
+/* ===== PROGRAMMES ===== */
+#programmes { padding: 120px 60px; background: var(--noir); }
+.programmes-header { text-align: center; margin-bottom: 80px; }
+.programmes-header .section-eyebrow { justify-content: center; }
+.programmes-header .section-eyebrow::before { display: none; }
+.programmes-section-title { color: var(--blanc) !important; }
+.programmes-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+.programme-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 50px 40px;
+    position: relative;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.programme-card:hover {
+    background: rgba(200,169,110,0.05);
+    border-color: rgba(200,169,110,0.3);
+    transform: translateY(-8px);
+}
+.programme-featured {
+    background: rgba(200,169,110,0.1) !important;
+    border-color: var(--accent) !important;
+}
+.programme-badge-featured {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--noir);
+    padding: 6px 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.programme-icon { font-size: 2.5rem; }
+.programme-name {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--blanc);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.programme-subtitle {
+    color: var(--accent);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.programme-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--blanc);
+    padding: 16px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.programme-price span {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 400;
+}
+.programme-desc {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+.programme-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+.programme-features li {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.82rem;
+    padding-left: 20px;
+    position: relative;
+}
+.programme-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+.btn-programme {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    margin-top: 10px;
+    cursor: pointer;
+    border: none;
+}
+.btn-programme-primary {
+    background: var(--accent);
+    color: var(--noir);
+    border: 2px solid var(--accent);
+}
+.btn-programme-primary:hover { background: transparent; color: var(--accent); }
+.btn-programme-secondary {
+    background: transparent;
+    color: var(--blanc);
+    border: 2px solid rgba(255,255,255,0.3);
+}
+.btn-programme-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== TÉMOIGNAGES ===== */
+#testimonials { padding: 120px 60px; background: var(--gris-clair); }
+.testimonials-header { text-align: center; margin-bottom: 80px; }
+.testimonials-header .section-eyebrow { justify-content: center; }
+.testimonials-header .section-eyebrow::before { display: none; }
+.testimonials-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+.testimonial-card {
+    background: var(--blanc);
+    padding: 40px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+.testimonial-card:hover {
+    border-bottom-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+.testimonial-stars {
+    color: var(--accent);
+    font-size: 1rem;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+.testimonial-text {
+    color: var(--gris-moyen);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+}
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.testimonial-avatar {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: var(--noir);
+    font-size: 0.9rem;
+}
+.testimonial-name { font-weight: 700; font-size: 0.9rem; }
+.testimonial-role { font-size: 0.75rem; color: var(--gris-moyen); }
+
+/* ===== CONTACT ===== */
+#contact { padding: 120px 60px; background: var(--noir); }
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    align-items: start;
+}
+.contact-info .section-eyebrow { justify-content: flex-start; }
+.contact-title {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--blanc);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+.contact-title span { color: var(--accent); }
+.contact-desc {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 36px;
+}
+.contact-details { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.contact-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+}
+.contact-detail-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.contact-detail-item strong { color: var(--blanc); font-size: 0.88rem; }
+.contact-detail-item span { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+.contact-detail-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+.contact-socials { display: flex; gap: 12px; flex-wrap: wrap; }
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+.social-btn:hover {
+    background: rgba(200,169,110,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.contact-form-wrapper {
+    background: var(--noir3);
+    border: 1px solid rgba(200,169,110,0.1);
+    padding: 50px;
+}
+.contact-form { display: flex; flex-direction: column; gap: 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--blanc);
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    resize: vertical;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+.form-group select option { background: var(--noir3); color: var(--blanc); }
+.btn-submit {
+    width: 100%;
+    padding: 18px;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-top: 8px;
+}
+
+/* ===== FOOTER ===== */
+footer { background: #050505; padding: 60px; border-top: 1px solid rgba(200,169,110,0.1); }
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+.footer-logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--blanc);
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.footer-logo span { color: var(--accent); }
+.footer-links { display: flex; gap: 30px; list-style: none; }
+.footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--accent); }
+.footer-copy {
+    color: rgba(255,255,255,0.25);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1100px) {
+    #competition,
+    #services,
+    #pilates-videos,
+    #about,
+    #programmes,
+    #testimonials,
+    #contact { padding: 80px 40px; }
+    nav { padding: 20px 40px; }
+    #navbar.scrolled { padding: 14px 40px; }
+    .hero-content { padding: 0 40px; }
+    .competition-container { grid-template-columns: 1fr; gap: 60px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .programmes-grid { grid-template-columns: 1fr; gap: 20px; max-width: 500px; }
+    .about-container { grid-template-columns: 1fr; gap: 60px; }
+    .about-image-stack { max-width: 500px; }
+    .contact-container { grid-template-columns: 1fr; gap: 60px; }
+}
+
+@media (max-width: 768px) {
+    #competition,
+    #services,
+    #pilates-videos,
+    #about,
+    #programmes,
+    #testimonials,
+    #contact { padding: 80px 24px; }
+    #navbar { padding: 18px 24px; }
+    #navbar.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    .hero-content {
+        padding: 0 24px;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+    .hero-text { max-width: 100%; }
+    .hero-text p { max-width: 100%; }
+    .hero-buttons { justify-content: center; }
+    .hero-visual { width: 100%; }
+    .hero-card { min-width: unset; width: 100%; }
+    .videos-intro { grid-template-columns: 1fr; gap: 40px; }
+    .videos-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-form-wrapper { padding: 30px 24px; }
+    footer { padding: 40px 24px; }
+    .footer-container { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .competition-image-wrapper img { height: 400px; }
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 { font-size: 2.5rem; }
+    .hero-buttons { flex-direction: column; }
+    .hero-buttons a { text-align: center; }
+    .btn-primary, .btn-secondary { padding: 14px 24px; font-size: 0.75rem; }
+}
+
+</style>
+<body>
+
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">Coach<span>Fitnas</span></a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pilates-videos">Pilates</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#programmes">Programmes</a></li>
+            <li><a href="#contact" class="nav-cta">Réserver</a></li>
+        </ul>
+        <button class="burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" id="closeMenu">✕</button>
+        <a href="#services" onclick="closeMobileMenu()">Services</a>
+        <a href="#pilates-videos" onclick="closeMobileMenu()">Pilates</a>
+        <a href="#about" onclick="closeMobileMenu()">À propos</a>
+        <a href="#programmes" onclick="closeMobileMenu()">Programmes</a>
+        <a href="#contact" onclick="closeMobileMenu()">Réserver</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-bg-image" style="background-image: url('competition-jjb.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-overlay-bottom"></div>
+        <div class="hero-content">
+            <div class="hero-text fade-up">
+                <div class="eyebrow">Personal Trainer · Paris</div>
+                <h1>Naser<span>Coach Fitnas</span></h1>
+                <p>Coach sportif certifié, praticien Pilates Reformer et compétiteur en Jiu-Jitsu Brésilien. Je t'accompagne pour transformer ton corps avec méthode, passion et expertise.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Réserver un call</a>
+                    <a href="#services" class="btn-secondary">Découvrir mes services</a>
+                </div>
+            </div>
+            <div class="hero-visual fade-up">
+                <div class="hero-card">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">3.9K</span>
+                            <span class="stat-label">Followers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">+5</span>
+                            <span class="stat-label">Ans d'exp.</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Sur mesure</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Expertises</span>
+                        </div>
+                    </div>
+                    <div class="certifications">
+                        <p class="cert-title">Certifications</p>
+                        <div class="cert-list">
+                            <div class="cert-item">Certified Personal Trainer</div>
+                            <div class="cert-item">Pilates Reformer — @TheNewMeParis</div>
+                            <div class="cert-item">Compétiteur JJB — CFJJB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">Scroll</div>
+    </section>
+
+    <!-- COMPÉTITION JJB -->
+    <section id="competition">
+        <div class="competition-container">
+            <div class="competition-image-wrapper fade-up">
+                <img src="./assets/competition-jjb.jpg" alt="Naser en compétition JJB"/>
+                <div class="competition-badge">🥋 CFJJB</div>
+                <div class="competition-event">
+                    <div class="competition-event-logo">📍 <span>Lu'nivers Athletics</span> · Paris</div>
+                </div>
+            </div>
+            <div class="competition-text fade-up">
+                <div class="section-eyebrow">Au-delà du coaching</div>
+                <h2 class="competition-title">Athlète &<br><span>Compétiteur</span><br>JJB</h2>
+                <p class="competition-desc">Naser n'est pas seulement coach — il vit ce qu'il enseigne. Compétiteur actif en Jiu-Jitsu Brésilien, il participe aux tournois officiels de la Confédération Française de JJB.</p>
+                <p class="competition-desc">Discipline, humilité, progression constante — des valeurs qu'il transmet à chacun de ses clients.</p>
+                <div class="competition-facts">
+                    <div class="fact-item">
+                        <div class="fact-icon">🥋</div>
+                        <div class="fact-text">
+                            <strong>Jiu-Jitsu Brésilien</strong>
+                            <span>Compétiteur CFJJB — Confédération Française</span>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon">🏆</div>
+                        <div class="fact-text">
+                            <strong>Lu'nivers Athletics</strong>
+                            <span>Club & académie partenaire sur Paris</span>
+                        </div>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon">💪</div>
+                        <div class="fact-text">
+                            <strong>Athlete Mindset</strong>
+                            <span>L'état d'esprit compétiteur au service de tes objectifs</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#contact" class="btn-primary">S'entraîner avec Naser</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <div class="section-header fade-up">
+            <div class="section-eyebrow">Ce que je propose</div>
+            <h2 class="section-title">Mes <span>Services</span></h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-up">
+                <span class="service-number">01</span>
+                <span class="service-icon">💪</span>
+                <h3 class="service-title">Coaching Individuel</h3>
+                <p class="service-desc">Séances 1-to-1 100% personnalisées à Paris. Programme adapté à tes objectifs, ton niveau et ta morphologie.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-number">02</span>
+                <span class="service-icon">🧘</span>
+                <h3 class="service-title">Pilates Reformer</h3>
+                <p class="service-desc">Méthode Pilates sur machine Reformer au studio @TheNewMeParis. Core, posture, mobilité — une discipline complète.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-number">03</span>
+                <span class="service-icon">🏋️</span>
+                <h3 class="service-title">Coaching Collectif</h3>
+                <p class="service-desc">Séances en groupe dynamiques et motivantes. L'énergie collective pour te surpasser et progresser ensemble.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-number">04</span>
+                <span class="service-icon">💻</span>
+                <h3 class="service-title">Coaching En Ligne</h3>
+                <p class="service-desc">Programmes digitaux avec suivi à distance. Entraîne-toi où tu veux, quand tu veux, avec un expert disponible.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-number">05</span>
+                <span class="service-icon">🏢</span>
+                <h3 class="service-title">Coaching Entreprise</h3>
+                <p class="service-desc">Interventions bien-être en entreprise. Sessions sport et mobilité pour tes équipes, directement sur site.</p>
+            </div>
+            <div class="service-card fade-up">
+                <span class="service-number">06</span>
+                <span class="service-icon">🥗</span>
+                <h3 class="service-title">Conseils Nutrition</h3>
+                <p class="service-desc">Recommandations nutritionnelles pour optimiser tes performances et ta composition corporelle au quotidien.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDÉOS PILATES -->
+    <section id="pilates-videos">
+        <div class="videos-container">
+            <div class="videos-intro">
+                <div class="videos-text fade-up">
+                    <div class="section-eyebrow">Pilates Reformer</div>
+                    <h2 class="videos-title">Découvre<br>ma méthode<br><span>en vidéo</span></h2>
+                    <p class="videos-desc">Retrouve-moi au studio <strong>@TheNewMeParis</strong> pour des séances de Pilates Reformer alliant gainage profond, mobilité et connexion corps-esprit.</p>
+                </div>
+                <div class="videos-stats fade-up">
+                    <div class="video-stat">
+                        <span class="video-stat-num">🧘</span>
+                        <span class="video-stat-label">Pilates Reformer</span>
+                    </div> 
+                    <div class="video-stat">
+                        <span class="video-stat-num">💪</span>
+                        <span class="video-stat-label">Core & Mobilité</span>
+                    </div>
+                    <div class="video-stat">
+                        <span class="video-stat-num">⭐</span>
+                        <span class="video-stat-label">Tous Niveaux</span>
+                    </div>
+                </div>
+            </div>
+            <div class="videos-grid">
+                <div class="video-wrapper fade-up">
+                    <video id="video1" preload="metadata">
+                        <source src="./assets/pilates-video-1.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-label">
+                        <div class="video-label-text">
+                            <strong>Session Pilates Reformer</strong>
+                            <span>@TheNewMeParis</span>
+                        </div>
+                        <button class="video-play-btn" onclick="toggleVideo('video1', this)">▶</button>
+                    </div>
+                </div>
+                <div class="video-wrapper fade-up">
+                    <video id="video2" preload="metadata">
+                        <source src="./assets/pilates-video-2.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-label">
+                        <div class="video-label-text">
+                            <strong>Cours Collectif Reformer</strong>
+                            <span>@TheNewMeParis</span>
+                        </div>
+                        <button class="video-play-btn" onclick="toggleVideo('video2', this)">▶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-image-stack fade-up">
+                <img class="about-img-main" src="./assets/naser-portrait.png" alt="Naser Coach Fitnas"/>
+               <!-- <img class="about-img-accent" src="naser-action.jpg" alt="Naser en séance"/>-->
+                <div class="about-badge-stack">
+                    <strong>96</strong>
+                    <span>Publications</span>
+                </div>
+            </div>
+            <div class="about-text fade-up">
+                <div class="section-eyebrow">À propos</div>
+                <h2 class="about-title">Naser,<br><span>Coach & Athlète</span><br>Parisien</h2>
+                <p class="about-desc">Certified Personal Trainer basé à Paris, je combine ma passion pour le sport de haut niveau avec une approche pédagogique rigoureuse. Mon background en Jiu-Jitsu Brésilien et en Pilates Reformer m'a appris que la performance vient autant de la tête que du corps.</p>
+                <p class="about-desc">Chaque client est unique. Mon rôle est de comprendre tes objectifs, adapter la méthode et t'accompagner jusqu'aux résultats.</p>
+                <div class="about-skills">
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Coaching Sportif</span><span>95%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--target-width: 95%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Pilates Reformer</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--target-width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Jiu-Jitsu Brésilien</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--target-width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Nutrition & Lifestyle</span><span>80%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="--target-width: 80%;"></div></div>
+                    </div>
+                </div>
+                <a href="#contact" class="btn-primary">Travailler avec moi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMMES -->
+    <section id="programmes">
+        <div class="programmes-header fade-up">
+            <div class="section-eyebrow">Investis en toi</div>
+            <h2 class="section-title programmes-section-title">Mes <span>Programmes</span></h2>
+        </div>
+        <div class="programmes-grid">
+            <div class="programme-card fade-up">
+                <div class="programme-icon">🏃</div>
+                <div class="programme-name">Starter</div>
+                <div class="programme-subtitle">Découverte · 1 mois</div>
+                <div class="programme-price">Sur devis <span>/ mois</span></div>
+                <p class="programme-desc">Idéal pour débuter avec les bonnes bases et construire des habitudes solides dès le départ.</p>
+                <ul class="programme-features">
+                    <li>Bilan initial complet</li>
+                    <li>4 séances / mois</li>
+                    <li>Programme personnalisé</li>
+                    <li>Suivi WhatsApp</li>
+                </ul>
+                <a href="#contact" class="btn-programme btn-programme-secondary">Me contacter</a>
+            </div>
+            <div class="programme-card programme-featured fade-up">
+                <div class="programme-badge-featured">⭐ Populaire</div>
+                <div class="programme-icon">🔥</div>
+                <div class="programme-name">Performance</div>
+                <div class="programme-subtitle">Transformation · 3 mois</div>
+                <div class="programme-price">Sur devis <span>/ mois</span></div>
+                <p class="programme-desc">Le programme complet pour une vraie transformation physique et mentale avec un suivi renforcé.</p>
+                <ul class="programme-features">
+                    <li>Bilan & tests physiques</li>
+                    <li>8 séances / mois</li>
+                    <li>Pilates Reformer inclus</li>
+                    <li>Plan nutrition</li>
+                    <li>Suivi quotidien</li>
+                    <li>Accès programme en ligne</li>
+                </ul>
+                <a href="#contact" class="btn-programme btn-programme-primary">Réserver maintenant</a>
+            </div>
+            <div class="programme-card fade-up">
+                <div class="programme-icon">💎</div>
+                <div class="programme-name">Elite</div>
+                <div class="programme-subtitle">Excellence · 6 mois</div>
+                <div class="programme-price">Sur devis <span>/ mois</span></div>
+                <p class="programme-desc">L'accompagnement premium pour atteindre l'excellence et maintenir tes résultats sur la durée.</p>
+                <ul class="programme-features">
+                    <li>Coaching illimité</li>
+                    <li>12 séances / mois</li>
+                    <li>Pilates + JJB intro</li>
+                    <li>Nutrition avancée</li>
+                    <li>Suivi 7j/7</li>
+                    <li>Bilan mensuel détaillé</li>
+                </ul>
+                <a href="#contact" class="btn-programme btn-programme-secondary">Me contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÉMOIGNAGES -->
+    <section id="testimonials">
+        <div class="testimonials-header fade-up">
+            <div class="section-eyebrow">Ils témoignent</div>
+            <h2 class="section-title">Ce que disent<br><span>mes clients</span></h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-up">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Naser a complètement changé ma façon de m'entraîner. En 3 mois j'ai perdu 8kg et surtout je me sens beaucoup plus fort et en forme. Je recommande à 100%."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">K</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Kevin M.</div>
+                        <div class="testimonial-role">Coaching individuel · 3 mois</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-up">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Les séances de Pilates Reformer avec Naser sont incroyables. Il explique parfaitement chaque mouvement et crée une vraie progression séance après séance."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">S</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Sophie L.</div>
+                        <div class="testimonial-role">Pilates Reformer · @TheNewMeParis</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-up">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Ce qui me plaît avec Naser c'est qu'il est lui-même athlète. Il comprend les enjeux de la performance. Accompagnement sérieux et vraiment professionnel."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">A</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Antoine R.</div>
+                        <div class="testimonial-role">Programme Performance · 3 mois</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-up">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"J'ai suivi le coaching en ligne depuis Lyon. Super programme, suivi régulier, résultats visibles dès le premier mois. Merci Naser !"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">M</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Marie T.</div>
+                        <div class="testimonial-role">Coaching en ligne · 2 mois</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info fade-up">
+                <div class="section-eyebrow">Passons à l'action</div>
+                <h2 class="contact-title">Prêt à<br><span>transformer</span><br>ton corps ?</h2>
+                <p class="contact-desc">Envoie-moi un message ou réserve directement un appel découverte. On discutera de tes objectifs et je te proposerai la meilleure approche pour toi.</p>
+                <div class="contact-details">
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-icon">📍</span>
+                        <div>
+                            <strong>Paris, France</strong>
+                            <span>Coaching à domicile, en salle ou en ligne</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-icon">📱</span>
+                        <div>
+                            <strong>Instagram</strong>
+                            <span>@coachfitnas</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-icon">✉️</span>
+                        <div>
+                            <strong>Email</strong>
+                            <span>coachfitnas@gmail.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item">
+                        <span class="contact-detail-icon">🎨</span>
+                        <div>
+                            <strong>Art & Création</strong>
+                            <span>@nassai_art — Le Mouvement de l'Art</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-socials">
+                    <a href="https://www.instagram.com/coachfitnas/" target="_blank" class="social-btn">📸 Instagram</a>
+                    <a href="https://www.facebook.com/coachfitnas/" target="_blank" class="social-btn">👥 Facebook</a>
+                    <a href="https://www.youtube.com/@coachfitnas" target="_blank" class="social-btn">▶️ YouTube</a>
+                </div>
+            </div>
+            <div class="contact-form-wrapper fade-up">
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prenom">Prénom *</label>
+                            <input type="text" id="prenom" name="prenom" placeholder="Ton prénom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom">Nom *</label>
+                            <input type="text" id="nom" name="nom" placeholder="Ton nom" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="ton@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tel">Téléphone</label>
+                        <input type="tel" id="tel" name="tel" placeholder="+33 6 XX XX XX XX">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service souhaité *</label>
+                        <select id="service" name="service" required>
+                            <option value="" disabled selected>Choisis un service</option>
+                            <option value="individuel">Coaching Individuel</option>
+                            <option value="pilates">Pilates Reformer</option>
+                            <option value="collectif">Coaching Collectif</option>
+                            <option value="enligne">Coaching En Ligne</option>
+                            <option value="entreprise">Coaching Entreprise</option>
+                            <option value="nutrition">Conseils Nutrition</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="objectif">Ton objectif principal *</label>
+                        <select id="objectif" name="objectif" required>
+                            <option value="" disabled selected>Quel est ton objectif ?</option>
+                            <option value="perte-poids">Perte de poids</option>
+                            <option value="prise-masse">Prise de masse</option>
+                            <option value="performance">Performance sportive</option>
+                            <option value="remise-forme">Remise en forme</option>
+                            <option value="mobilite">Mobilité & Posture</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Parle-moi de toi, de ton niveau actuel et de tes attentes..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit" id="submitBtn">Envoyer ma demande →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="footer-container">
+            <div class="footer-logo">Coach<span>Fitnas</span></div>
+            <p class="footer-tagline">Personal Trainer · Pilates Reformer · JJB · Paris</p>
+            <div class="footer-links">
+                <a href="#services">Services</a>
+                <a href="#pilates-videos">Pilates</a>
+                <a href="#about">À propos</a>
+                <a href="#programmes">Programmes</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/coachfitnas/" target="_blank">📸</a>
+                <a href="https://www.facebook.com/coachfitnas/" target="_blank">👥</a>
+            </div>
+            <p class="footer-copy">© 2025 CoachFitnas — Naser. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script>
+        // NAVBAR SCROLL
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // BURGER MENU
+        document.getElementById('burger').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.add('open');
+        });
+        document.getElementById('closeMenu').addEventListener('click', closeMobileMenu);
+        function closeMobileMenu() {
+            document.getElementById('mobileMenu').classList.remove('open');
+        }
+
+        // FADE UP OBSERVER
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // VIDEO TOGGLE
+        function toggleVideo(id, btn) {
+            const video = document.getElementById(id);
+            if (video.paused) {
+                video.play();
+                btn.textContent = '⏸';
+            } else {
+                video.pause();
+                btn.textContent = '▶';
+            }
+        }
+
+        // SKILL BARS
+        const skillObs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+                        fill.style.width = getComputedStyle(fill).getPropertyValue('--target-width');
+                    });
+                    skillObs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        const aboutSection = document.getElementById('about');
+        if (aboutSection) skillObs.observe(aboutSection);
+
+        // FORMULAIRE
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.textContent = '⏳ Envoi en cours...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = '✓ Message envoyé !';
+                btn.style.background = '#4caf50';
+                setTimeout(() => {
+                    btn.textContent = 'Envoyer ma demande →';
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 3000);
+            }, 1500);
+        }
+
+        // NAV ACTIVE
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.id; });
+            navLinks.forEach(l => {
+                l.style.color = l.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+            });
+        });
+    </script>
+</body>
+</html>
